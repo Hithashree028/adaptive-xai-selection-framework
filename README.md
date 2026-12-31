@@ -189,6 +189,25 @@ The following are the research-reported model evaluation results configured in t
 
 
 These values represent the reported evaluation results, not a guarantee of identical results across different environments or reruns.
+## Application Screenshots
+
+### 1. Framework Overview
+![Framework Overview](screenshots/01-framework-overview.webp)
+
+### 2. Credit Risk Prediction
+![Credit Risk Prediction](screenshots/02-credit-risk-prediction.webp)
+
+### 3. Six Explanation Methods
+![Explanation Methods](screenshots/03-six-explanation-methods.webp)
+
+### 4. Feedback-Based Personalization
+![Feedback Personalization](screenshots/04-feedback-personalization.webp)
+
+### 5. Adaptive Explanation Selection
+![Adaptive Selection](screenshots/05-adaptive-selection.webp)
+
+### 6. Research Dashboard and Empirical Analytics
+![Research Dashboard](screenshots/06-research-dashboard.webp)
 
 
 
