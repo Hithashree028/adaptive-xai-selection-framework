@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cognitive-Utility-Aware Adaptive XAI Framework</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <!-- Chart.js CDN for interactive visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-title">
+        <span style="font-size: 1.5rem;">🧠</span>
+        <div>
+          <div>Adaptive XAI Selection Framework</div>
+          <div style="font-size: 0.72rem; color: #94a3b8; font-weight: normal;">Cognitive-Utility-Aware Personalized XAI • Dayananda Sagar University</div>
+        </div>
+        <span class="brand-badge">Academic Prototype</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" onclick="switchTab('overview')">📌 Overview</button>
+        <button class="nav-btn" onclick="switchTab('dataset')">📊 Dataset & Model</button>
+        <button class="nav-btn" onclick="switchTab('prediction')">👤 Applicant Prediction</button>
+        <button class="nav-btn" onclick="switchTab('explanations')">🔍 6 Explanations</button>
+        <button class="nav-btn" onclick="switchTab('modes')">⚖️ Research Modes</button>
+        <button class="nav-btn" onclick="switchTab('personalization')">⭐ Personalization</button>
+        <button class="nav-btn" onclick="switchTab('dashboard')">📈 Dashboard</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" style="display:none; position: fixed; top: 80px; right: 20px; z-index: 1000; background: #1e293b; color: white; padding: 12px 20px; border-radius: 8px; box-shadow: var(--shadow-lg); font-size: 0.88rem; border-left: 4px solid var(--primary);">
+      <span id="toastMessage">Notification</span>
+    </div>
+
+    <!-- ==================== SECTION 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-pane active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h1 class="card-title">Cognitive-Utility-Aware Adaptive XAI for Personalized Explanation Selection</h1>
+            <p class="card-subtitle">Authors: Bhoomika G Juktimath, Hithashree H H, Jothi Sree V, Bhuvana Mohini, Souvik Ghosh — Dept. of CSE (AI & ML), Dayananda Sagar University</p>
+          </div>
+          <span class="badge badge-primary">Research Framework</span>
+        </div>
+        
+        <div class="banner-info">
+          <strong>Framework Scope:</strong> This application implements the exact multi-objective explanation selection architecture, six XAI methods, and persistent feedback loop formulated in the research paper. Predictions operate strictly as a historical benchmark on the Statlog German Credit dataset and do not constitute actual real-world lending decisions.
+        </div>
+
+        <div class="grid-2" style="margin-top: 1rem;">
+          <div>
+            <h3 style="font-size: 1rem; margin-bottom: 0.5rem; color: var(--primary);">Research Problem & Motivation</h3>
+            <p style="font-size: 0.88rem; color: #334155; margin-bottom: 0.75rem;">
+              Explainable Artificial Intelligence (XAI) provides diverse methods (SHAP, LIME, Counterfactuals, Feature Importance). However, presenting all available explanations overwhelms users with excessive cognitive burden, while a static single method fails to accommodate varying conversational intents and individual comprehension levels.
+            </p>
+            <p style="font-size: 0.88rem; color: #334155;">
+              This research proposes a unified multi-objective explanation selector that ranks eligible candidate explanations based on task utility, method fidelity, user preferences, cognitive cost, and structural complexity, updating dynamically via interaction feedback.
+            </p>
+          </div>
+
+          <div>
+            <h3 style="font-size: 1rem; margin-bottom: 0.5rem; color: var(--primary);">The Five Core Objectives</h3>
+            <ul style="font-size: 0.85rem; color: #334155; padding-left: 1.25rem; line-height: 1.6;">
+              <li><strong>Multi-Method Engine:</strong> Combine 6 distinct explanation candidates in one unified system.</li>
+              <li><strong>Multi-Objective Scoring:</strong> Formulate and evaluate Equation (1) balancing utility, fidelity, preference, cost, and complexity.</li>
+              <li><strong>Feedback Personalization:</strong> Ingest 4 user actions (Useful, Not Useful, Skip, Explain Differently) to update persistent preference profiles.</li>
+              <li><strong>Three Research Modes:</strong> Compare FULL, STATIC, and ADAPTIVE presentation paradigms.</li>
+              <li><strong>Critical Evaluation:</strong> Separate computational proxies from human empirical trials without unvalidated claims.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem; background: #f8fafc; padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+          <h3 style="font-size: 0.95rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem;">Core Mathematical Formulations (Equations 1 & 2)</h3>
+          <div style="font-family: monospace; font-size: 0.95rem; background: #ffffff; padding: 0.75rem 1rem; border-radius: 4px; border: 1px solid #cbd5e1; margin-bottom: 0.5rem;">
+            S(e, u) = 0.35·U(e, u) + 0.25·F(e) + 0.20·P(e, u) - 0.15·C(e) - 0.05·K(e)
+          </div>
+          <div style="font-family: monospace; font-size: 0.95rem; background: #ffffff; padding: 0.75rem 1rem; border-radius: 4px; border: 1px solid #cbd5e1;">
+            S_norm = clamp(S + 0.20, 0, 1)
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.5rem;">
+            Where U is intent utility, F is candidate fidelity, P is stored preference, C is estimated cognitive cost, and K is estimated structural complexity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: DATASET & MODEL ==================== -->
+    <section id="tab-dataset" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Dataset & Predictive Model Performance</h2>
+            <p class="card-subtitle">Statlog German Credit Dataset (UCI / OpenML data_id=31) • 1,000 Records • Random Forest Classifier</p>
+          </div>
+          <span class="badge badge-neutral">Holdout: 200 Instances (Stratified 20%)</span>
+        </div>
+
+        <div class="banner-warning">
+          <strong>Academic Reproducibility Disclosed:</strong> The table below displays both the historical values stated in the submitted paper and the newly computed live holdout evaluation metrics from the exact Random Forest pipeline. Metrics are computed directly from predictions without hardcoding.
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="grid-4" style="margin-bottom: 1.5rem;">
+          <div class="metric-box">
+            <div class="metric-val" id="dispAccuracy">73.0%</div>
+            <div class="metric-lbl">Holdout Accuracy</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="dispPrecision">83.1%</div>
+            <div class="metric-lbl">Precision (Good Risk)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="dispRecall">77.1%</div>
+            <div class="metric-lbl">Recall (Good Risk)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="dispRocAuc">0.792</div>
+            <div class="metric-lbl">ROC-AUC</div>
+          </div>
+        </div>
+
+        <!-- Comparison Table & Confusion Matrix -->
+        <div class="grid-2">
+          <div>
+            <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem;">Metrics Comparison (Submitted Paper vs Live Holdout)</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Evaluation Metric</th>
+                    <th>Paper Reported</th>
+                    <th>Live Holdout Computed</th>
+                    <th>Delta</th>
+                  </tr>
+                </thead>
+                <tbody id="metricsComparisonTbody">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem;">Holdout Confusion Matrix (N = 200)</h3>
+            <div style="background: #f8fafc; padding: 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+              <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 0.88rem;">
+                <thead>
+                  <tr style="border-bottom: 1px solid #cbd5e1;">
+                    <th style="padding: 6px;">Actual / Predicted</th>
+                    <th style="padding: 6px; background: #fee2e2;">Predicted Bad (0)</th>
+                    <th style="padding: 6px; background: #dcfce7;">Predicted Good (1)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding: 10px; font-weight: 600; text-align: left;">Actual Bad Risk (0)</td>
+                    <td id="cmBadBad" style="padding: 10px; font-weight: 700; background: #fef2f2; font-size: 1.1rem;">38</td>
+                    <td id="cmBadGood" style="padding: 10px; color: #dc2626; font-size: 1.1rem;">22</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 10px; font-weight: 600; text-align: left;">Actual Good Risk (1)</td>
+                    <td id="cmGoodBad" style="padding: 10px; color: #dc2626; font-size: 1.1rem;">32</td>
+                    <td id="cmGoodGood" style="padding: 10px; font-weight: 700; background: #f0fdf4; font-size: 1.1rem;">108</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.75rem; text-align: center;">
+                Rows = Actual Ground Truth • Columns = Model Output
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Feature Importance Chart -->
+        <div style="margin-top: 2rem;">
+          <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem;">Global Random Forest Gini Feature Importance</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Aggregated impurity reduction across all trees for the 20 original attributes. Checking status, credit amount, duration, and purpose form the primary global predictors.
+          </p>
+          <div style="height: 320px; max-width: 900px; margin: 0 auto;">
+            <canvas id="globalImportanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: APPLICANT PREDICTION ==================== -->
+    <section id="tab-prediction" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Applicant Evaluation & Risk Classification</h2>
+            <p class="card-subtitle">Configure applicant attributes or select a pre-configured scenario</p>
+          </div>
+          <div>
+            <label style="font-size: 0.8rem; font-weight: 600; margin-right: 0.5rem;">Load Preset Scenario:</label>
+            <select id="presetSelector" class="form-control" style="width: auto; display: inline-block;" onchange="loadSelectedPreset()">
+              <option value="paper_case">Paper Case (High Risk - 8500 DM, 48 mo)</option>
+              <option value="low_risk_case">Low Risk Case (Good Checking, Real Estate)</option>
+              <option value="borderline_case">Borderline Case (Moderate Savings)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Form Left Column -->
+          <div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Checking Account Status</label>
+                <select id="input_checking_status" class="form-control">
+                  <option value="<0">&lt; 0 DM (Overdraft / Negative)</option>
+                  <option value="0<=X<200">0 &lt;= X &lt; 200 DM</option>
+                  <option value=">=200">&gt;= 200 DM (Substantial)</option>
+                  <option value="no checking">No checking account</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Duration of Loan (Months)</label>
+                <input type="number" id="input_duration" class="form-control" value="48" min="4" max="72">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Credit Amount (DM)</label>
+                <input type="number" id="input_credit_amount" class="form-control" value="8500" min="250" max="20000">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Credit History</label>
+                <select id="input_credit_history" class="form-control">
+                  <option value="delayed previously">Delayed previously</option>
+                  <option value="critical/other existing credit">Critical / other credit</option>
+                  <option value="existing paid">Existing paid back duly</option>
+                  <option value="all paid">All credits paid back</option>
+                  <option value="no credits/all paid">No credits / all paid</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Loan Purpose</label>
+                <select id="input_purpose" class="form-control">
+                  <option value="business">Business</option>
+                  <option value="new car">New Car</option>
+                  <option value="used car">Used Car</option>
+                  <option value="furniture/equipment">Furniture/Equipment</option>
+                  <option value="radio/tv">Radio/TV</option>
+                  <option value="education">Education</option>
+                  <option value="repairs">Repairs</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Savings Status</label>
+                <select id="input_savings_status" class="form-control">
+                  <option value="<100">&lt; 100 DM (Low)</option>
+                  <option value="100<=X<500">100 &lt;= X &lt; 500 DM</option>
+                  <option value="500<=X<1000">500 &lt;= X &lt; 1000 DM</option>
+                  <option value=">=1000">&gt;= 1000 DM (High)</option>
+                  <option value="no known savings">No known savings</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Present Employment Since</label>
+                <select id="input_employment" class="form-control">
+                  <option value="1<=X<4">1 &lt;= X &lt; 4 years</option>
+                  <option value="4<=X<7">4 &lt;= X &lt; 7 years</option>
+                  <option value=">=7">&gt;= 7 years</option>
+                  <option value="<1">&lt; 1 year</option>
+                  <option value="unemployed">Unemployed</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Age (Years)</label>
+                <input type="number" id="input_age" class="form-control" value="30" min="19" max="75">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Installment Commitment (%)</label>
+                <input type="number" id="input_installment_commitment" class="form-control" value="4" min="1" max="4">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Housing</label>
+                <select id="input_housing" class="form-control">
+                  <option value="rent">Rent</option>
+                  <option value="own">Own</option>
+                  <option value="for free">For free</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Expandable Additional Attributes -->
+            <details style="margin-top: 0.5rem; font-size: 0.85rem;">
+              <summary style="cursor: pointer; color: var(--primary); font-weight: 600;">View / Modify Remaining 10 Attributes</summary>
+              <div class="grid-2" style="margin-top: 0.75rem;">
+                <div class="form-group">
+                  <label class="form-label">Personal Status / Sex</label>
+                  <select id="input_personal_status" class="form-control">
+                    <option value="male single">Male single</option>
+                    <option value="female div/dep/mar">Female div/dep/mar</option>
+                    <option value="male mar/wid">Male married/widowed</option>
+                    <option value="male div/sep">Male divorced/separated</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Other Debtors / Guarantors</label>
+                  <select id="input_other_parties" class="form-control">
+                    <option value="none">None</option>
+                    <option value="guarantor">Guarantor</option>
+                    <option value="co applicant">Co applicant</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Property Magnitude</label>
+                  <select id="input_property_magnitude" class="form-control">
+                    <option value="no known property">No known property</option>
+                    <option value="car">Car or other</option>
+                    <option value="life insurance">Building society / life insurance</option>
+                    <option value="real estate">Real estate</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Other Payment Plans</label>
+                  <select id="input_other_payment_plans" class="form-control">
+                    <option value="bank">Bank</option>
+                    <option value="none">None</option>
+                    <option value="stores">Stores</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Present Residence Since</label>
+                  <input type="number" id="input_residence_since" class="form-control" value="2" min="1" max="4">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Number of Existing Credits</label>
+                  <input type="number" id="input_existing_credits" class="form-control" value="1" min="1" max="4">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Job Category</label>
+                  <select id="input_job" class="form-control">
+                    <option value="skilled">Skilled employee / official</option>
+                    <option value="high qualif/self emp/mgmt">Management / self-employed</option>
+                    <option value="unskilled resident">Unskilled - resident</option>
+                    <option value="unemp/unskilled non res">Unemployed / non-resident</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Number of Dependents</label>
+                  <input type="number" id="input_num_dependents" class="form-control" value="1" min="1" max="2">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Telephone</label>
+                  <select id="input_own_telephone" class="form-control">
+                    <option value="none">None</option>
+                    <option value="yes">Yes (registered)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Foreign Worker</label>
+                  <select id="input_foreign_worker" class="form-control">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+
+            <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;" onclick="runPrediction()">
+              ⚡ Run Prediction Pipeline
+            </button>
+          </div>
+
+          <!-- Prediction Output Card -->
+          <div>
+            <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem; text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center;">
+              <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">
+                Model Prediction Result
+              </div>
+              
+              <div style="margin: 1.25rem 0;">
+                <span id="predClassBadge" class="badge badge-bad" style="font-size: 1.15rem; padding: 0.4rem 1.25rem;">
+                  Bad Credit Risk
+                </span>
+              </div>
+
+              <!-- Probability Bars -->
+              <div style="text-align: left; margin: 1rem 0;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+                  <span>Good Credit Risk Probability:</span>
+                  <span id="probGoodVal">14.8%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div id="probGoodBar" class="progress-bar-fill" style="width: 14.8%; background: var(--success);"></div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-top: 0.75rem;">
+                  <span>Bad Credit Risk Probability:</span>
+                  <span id="probBadVal">85.2%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div id="probBadBar" class="progress-bar-fill" style="width: 85.2%; background: var(--danger);"></div>
+                </div>
+              </div>
+
+              <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; margin-top: 1rem;">
+                Threshold = 0.50. The Random Forest pipeline evaluated this input against historical training distributions.
+              </p>
+
+              <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; justify-content: center;">
+                <button class="btn btn-secondary" onclick="switchTab('explanations')">
+                  🔍 Explore All 6 Explanations
+                </button>
+                <button class="btn btn-primary" onclick="switchTab('modes')">
+                  ⚖️ Test Research Modes
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: 6 EXPLANATIONS EXPLORER ==================== -->
+    <section id="tab-explanations" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Comprehensive Six-Method Explanation Suite</h2>
+            <p class="card-subtitle">Every method is fully functional, fitted to the trained pipeline, and validated against its method-specific criteria</p>
+          </div>
+          <button class="btn btn-secondary" onclick="generateAllExplanationsView()">🔄 Refresh Candidates</button>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+          <button class="btn btn-secondary exp-tab-btn active" onclick="showExplanationSubTab('summary')">1. Simple Summary</button>
+          <button class="btn btn-secondary exp-tab-btn" onclick="showExplanationSubTab('importance')">2. Feature Importance</button>
+          <button class="btn btn-secondary exp-tab-btn" onclick="showExplanationSubTab('shap')">3. SHAP</button>
+          <button class="btn btn-secondary exp-tab-btn" onclick="showExplanationSubTab('lime')">4. LIME</button>
+          <button class="btn btn-secondary exp-tab-btn" onclick="showExplanationSubTab('counterfactual')">5. Counterfactual</button>
+          <button class="btn btn-secondary exp-tab-btn" onclick="showExplanationSubTab('technical')">6. Technical Explanation</button>
+        </div>
+
+        <!-- 1. Simple Summary Content -->
+        <div id="exp-subtab-summary" class="exp-subtab-pane">
+          <div class="explanation-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h3 style="font-size: 1.1rem; color: #1e293b;">Simple Natural Language Summary</h3>
+              <span class="badge badge-primary">Cost: 0.18 • Complexity: 0.15</span>
+            </div>
+            <div id="summaryHeadline" style="font-weight: 700; font-size: 1.05rem; color: var(--primary); margin-bottom: 0.5rem;">
+              Loading summary...
+            </div>
+            <p id="summaryText" style="font-size: 0.9rem; color: #334155; margin-bottom: 1rem; line-height: 1.6;">
+              Please run an applicant prediction to generate summary text.
+            </p>
+            <div style="background: #f8fafc; padding: 0.75rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+              <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--secondary); margin-bottom: 0.35rem;">Key Factors Highlighted:</div>
+              <ul id="summaryFactorsList" style="font-size: 0.85rem; padding-left: 1.25rem; color: #334155;">
+              </ul>
+            </div>
+            <div style="margin-top: 0.75rem; font-size: 0.78rem; color: var(--text-muted);">
+              ✅ <strong>Fidelity Validation:</strong> Directional consistency with classifier prediction: Passed (Fidelity = 1.00).
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Feature Importance Content -->
+        <div id="exp-subtab-importance" class="exp-subtab-pane" style="display: none;">
+          <div class="explanation-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h3 style="font-size: 1.1rem; color: #1e293b;">Global Feature Importance (Random Forest Gini Impurity)</h3>
+              <span class="badge badge-primary">Cost: 0.38 • Complexity: 0.35</span>
+            </div>
+            <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1rem;">
+              Represents global model reliance across all tree splits. Cross-referenced with current applicant's specific values.
+            </p>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Feature Attribute</th>
+                    <th>Global Gini Importance (%)</th>
+                    <th>Current Applicant Value</th>
+                  </tr>
+                </thead>
+                <tbody id="fiApplicantTbody">
+                </tbody>
+              </table>
+            </div>
+            <div class="banner-warning" style="margin-top: 1rem; font-size: 0.8rem;">
+              ⚠️ <strong>Scientific Distinction:</strong> Global feature importance describes forest-wide reliance, not directional causality for an individual applicant.
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. SHAP Content -->
+        <div id="exp-subtab-shap" class="exp-subtab-pane" style="display: none;">
+          <div class="explanation-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h3 style="font-size: 1.1rem; color: #1e293b;">SHAP Local Additive Attribution (TreeSHAP)</h3>
+              <span class="badge badge-primary">Cost: 0.62 • Complexity: 0.65</span>
+            </div>
+            <div style="background: #f1f5f9; padding: 0.75rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.85rem;">
+              <div><strong>Additive Equation:</strong> f(x) ≈ ϕ₀ + ∑ ϕᵢ</div>
+              <div style="margin-top: 0.25rem;">
+                Base Value (ϕ₀): <span id="shapBaseVal">0.5000</span> | Reconstructed P(Good): <span id="shapReconVal">0.1480</span> | Actual Model P(Good): <span id="shapActualVal">0.1480</span>
+              </div>
+              <div style="margin-top: 0.25rem; color: #15803d; font-weight: 600;">
+                ✅ Additive Reconstruction Check: Error = <span id="shapErrorVal">0.000000</span> (Passed Fidelity: <span id="shapFidVal">1.000</span>)
+              </div>
+            </div>
+
+            <div style="height: 320px; max-width: 900px; margin: 0 auto;">
+              <canvas id="shapWaterfallChart"></canvas>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1.25rem;">
+              <div>
+                <h4 style="font-size: 0.85rem; font-weight: 700; color: #15803d; margin-bottom: 0.35rem;">Positive Drivers (Toward Good Risk)</h4>
+                <ul id="shapPosDrivers" style="font-size: 0.8rem; padding-left: 1.25rem;"></ul>
+              </div>
+              <div>
+                <h4 style="font-size: 0.85rem; font-weight: 700; color: #b91c1c; margin-bottom: 0.35rem;">Negative Drivers (Toward Bad Risk)</h4>
+                <ul id="shapNegDrivers" style="font-size: 0.8rem; padding-left: 1.25rem;"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. LIME Content -->
+        <div id="exp-subtab-lime" class="exp-subtab-pane" style="display: none;">
+          <div class="explanation-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h3 style="font-size: 1.1rem; color: #1e293b;">LIME Local Interpretable Surrogate Model</h3>
+              <span class="badge badge-primary">Cost: 0.55 • Complexity: 0.55</span>
+            </div>
+            <div style="background: #f1f5f9; padding: 0.75rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.85rem;">
+              <strong>Local Surrogate Neighborhood Fit:</strong>
+              Local R² = <span id="limeLocalR2" style="font-weight: 700;">0.3143</span> • Fidelity Score = <span id="limeFidelity" style="font-weight: 700;">0.3143</span>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">
+                Surrogate fits a linear model on 500 perturbed instances in the applicant's vicinity.
+              </p>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Local Rule Condition</th>
+                    <th>Surrogate Weight</th>
+                    <th>Impact Direction</th>
+                  </tr>
+                </thead>
+                <tbody id="limeRulesTbody">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Counterfactual Content -->
+        <div id="exp-subtab-counterfactual" class="exp-subtab-pane" style="display: none;">
+          <div class="explanation-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h3 style="font-size: 1.1rem; color: #1e293b;">Counterfactual Recourse Explanation</h3>
+              <span class="badge badge-primary">Cost: 0.45 • Complexity: 0.40</span>
+            </div>
+            
+            <div id="cfStatusBanner" class="banner-info">
+              Checking counterfactual candidate...
+            </div>
+
+            <div class="table-responsive" style="margin-top: 1rem;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Attribute Modified</th>
+                    <th>Current Applicant Value</th>
+                    <th>Counterfactual Value</th>
+                  </tr>
+                </thead>
+                <tbody id="cfChangesTbody">
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1rem;">
+              <div style="background: #f8fafc; padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+                <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Original Model Classification</div>
+                <div id="cfOrigClass" style="font-weight: 700; color: #dc2626; font-size: 1rem; margin-top: 0.25rem;">Bad Credit Risk</div>
+                <div id="cfOrigProb" style="font-size: 0.8rem; color: #64748b;">P(Good): 14.8%</div>
+              </div>
+              <div style="background: #f0fdf4; padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid #86efac;">
+                <div style="font-size: 0.75rem; text-transform: uppercase; color: #166534; font-weight: 600;">Counterfactual Pipeline Prediction</div>
+                <div id="cfFlippedClass" style="font-weight: 700; color: #15803d; font-size: 1rem; margin-top: 0.25rem;">Good Credit Risk</div>
+                <div id="cfFlippedProb" style="font-size: 0.8rem; color: #166534;">P(Good): 68.2%</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem; font-size: 0.78rem; color: var(--text-muted);">
+              ⚠️ <strong>Wachter et al. Caution:</strong> Class change confirms model boundary sensitivity under feature substitution. It does not guarantee real-world feasibility or lending outcome.
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Technical Explanation Content -->
+        <div id="exp-subtab-technical" class="exp-subtab-pane" style="display: none;">
+          <div class="explanation-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h3 style="font-size: 1.1rem; color: #1e293b;">Technical Model Diagnostics & Ensemble Consensus</h3>
+              <span class="badge badge-primary">Cost: 0.78 • Complexity: 0.82</span>
+            </div>
+            
+            <div class="grid-4" style="margin-bottom: 1.25rem;">
+              <div class="metric-box">
+                <div class="metric-val" id="techAgreement">82.0%</div>
+                <div class="metric-lbl">Tree Agreement</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="techVariance">0.031</div>
+                <div class="metric-lbl">Tree Variance (σ²)</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="techMargin">0.352</div>
+                <div class="metric-lbl">Decision Margin</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="techLogOdds">-1.75</div>
+                <div class="metric-lbl">Log Odds</div>
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 0.85rem;">
+              <div><strong>Ensemble Breakdown:</strong> 50 fitted decision trees</div>
+              <div style="margin-top: 0.35rem;">
+                Trees voting Bad Risk: <strong id="techBadVotes">41</strong> (<span id="techBadVotePct">82.0%</span>) |
+                Trees voting Good Risk: <strong id="techGoodVotes">9</strong> (<span id="techGoodVotePct">18.0%</span>)
+              </div>
+              <div style="margin-top: 0.35rem; color: var(--text-muted); font-size: 0.8rem;">
+                Classification threshold: 0.50 • Distance to boundary: <span id="techDist">0.352</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem; font-size: 0.78rem; color: var(--text-muted);">
+              ⚠️ <strong>Diagnostic Caveat:</strong> Tree agreement measures consensus among trees within this ensemble; it is not equivalent to real-world predictive accuracy.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: RESEARCH MODES ==================== -->
+    <section id="tab-modes" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Research Modes Comparison (FULL vs STATIC vs ADAPTIVE)</h2>
+            <p class="card-subtitle">Evaluate presentation strategies, multi-objective ranking, and selection decisions</p>
+          </div>
+        </div>
+
+        <!-- Controls Bar -->
+        <div style="background: #f8fafc; padding: 1rem 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 220px;">
+            <label class="form-label">Research Presentation Mode:</label>
+            <select id="modeSelector" class="form-control">
+              <option value="ADAPTIVE">ADAPTIVE — Multi-Objective Ranking & Personalization</option>
+              <option value="STATIC">STATIC — Fixed Feature Importance Policy</option>
+              <option value="FULL">FULL — Simultaneous Presentation of All Candidates</option>
+            </select>
+          </div>
+
+          <div style="flex: 1; min-width: 240px;">
+            <label class="form-label">Conversational User Intent:</label>
+            <select id="intentSelector" class="form-control">
+              <option value="why_prediction">Why did the model make this prediction?</option>
+              <option value="explain_simply">Explain simply in plain language</option>
+              <option value="features_influence">Which features influenced this prediction?</option>
+              <option value="alter_prediction">What changes could alter the prediction?</option>
+              <option value="technical_details">Show technical diagnostics & ensemble details</option>
+              <option value="general_overview">Provide an overview of the decision</option>
+            </select>
+          </div>
+
+          <div>
+            <button class="btn btn-primary" onclick="executeModeRequest()">
+              🚀 Execute Selector
+            </button>
+          </div>
+        </div>
+
+        <!-- Selection Outcome Banner -->
+        <div id="modeOutcomeCard" class="card" style="border-left: 4px solid var(--primary); background: #fbfdff;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <span id="modeSelectedBadge" class="badge badge-primary">ADAPTIVE Mode</span>
+              <h3 id="modeSelectedTitle" style="font-size: 1.2rem; font-weight: 700; margin: 0.35rem 0;">
+                Initializing Selection...
+              </h3>
+              <p id="modeSelectedDesc" style="font-size: 0.85rem; color: #475569;">
+                Evaluating multi-objective trade-offs across task utility, fidelity, preference, cost, and complexity.
+              </p>
+            </div>
+            <div id="modeScoreDisplay" style="text-align: right;">
+              <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Selection Score (S_norm)</div>
+              <div id="modeScoreVal" style="font-size: 1.75rem; font-weight: 800; color: var(--primary);">—</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Presentation Area -->
+          <div id="modePresentationArea" style="margin-top: 1.25rem;">
+            <!-- Active explanation card rendered here -->
+          </div>
+
+          <!-- Feedback Buttons on Selected Explanation -->
+          <div id="feedbackControlContainer" style="margin-top: 1.25rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+            <div style="font-size: 0.8rem; font-weight: 600; color: #1e293b; margin-bottom: 0.5rem;">
+              Provide Explanation-Specific Feedback (Affects Future ADAPTIVE Choices):
+            </div>
+            <div class="feedback-btn-group">
+              <button class="feedback-btn useful" onclick="sendFeedback('Useful')">
+                👍 Useful (+0.18 Preference)
+              </button>
+              <button class="feedback-btn not-useful" onclick="sendFeedback('Not Useful')">
+                👎 Not Useful (-0.18 Preference)
+              </button>
+              <button class="feedback-btn skip" onclick="sendFeedback('Skip')">
+                ⏭️ Skip (Neutral Disengagement)
+              </button>
+              <button class="feedback-btn differently" onclick="sendFeedback('Explain Differently')">
+                🔄 Explain Differently (Alternative Presentation)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Candidate Ranking Table -->
+        <div id="rankingTableContainer" style="margin-top: 1.5rem;">
+          <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem;">
+            Candidate Evaluation & Ranking Table (Equation 1 & Equation 2)
+          </h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Candidate Explanation</th>
+                  <th>Utility U</th>
+                  <th>Fidelity F</th>
+                  <th>Preference P</th>
+                  <th>Cost C</th>
+                  <th>Complexity K</th>
+                  <th>Raw Score S</th>
+                  <th>Norm Score S_norm</th>
+                  <th>Eligibility</th>
+                </tr>
+              </thead>
+              <tbody id="candidateRankingTbody">
+                <!-- Filled via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: FEEDBACK & PERSONALIZATION ==================== -->
+    <section id="tab-personalization" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Feedback-Based Personalization Engine</h2>
+            <p class="card-subtitle">Preferences persist in SQLite and directly modulate subsequent multi-objective candidate selections</p>
+          </div>
+          <button class="btn btn-secondary" onclick="resetUserPreferencesAction()">
+            🔄 Reset Preferences to Neutral (0.50)
+          </button>
+        </div>
+
+        <div class="banner-info">
+          <strong>Non-Retraining Principle:</strong> User feedback updates explanation selection preferences (P(e, u)) only. It does <em>not</em> retrain or alter the underlying Random Forest model.
+        </div>
+
+        <!-- Demonstration Action Button -->
+        <div style="background: #f8fafc; padding: 1rem 1.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <strong style="font-size: 0.95rem; color: #1e293b;">Interactive Faculty Demonstration:</strong>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
+              Simulate 3 negative feedback cycles on Simple Summary and 3 positive feedback cycles on SHAP to show live ranking shift!
+            </p>
+          </div>
+          <button class="btn btn-primary" onclick="demonstrateRankingShift()">
+            ⚡ Demonstrate Ranking Shift
+          </button>
+        </div>
+
+        <!-- Live Preference Meters -->
+        <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem;">Current Persistent Preference Profile (P(e, u))</h3>
+        <div class="grid-3" id="preferencesGridContainer" style="margin-bottom: 1.75rem;">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Feedback Log Table -->
+        <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem;">Recorded Persistent Feedback History (SQLite Log)</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Timestamp</th>
+                <th>Candidate</th>
+                <th>Feedback Action</th>
+                <th>Prior Preference</th>
+                <th>Updated Preference</th>
+                <th>Delta</th>
+              </tr>
+            </thead>
+            <tbody id="feedbackHistoryTbody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 7: RESEARCH DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Research Activity Dashboard & Empirical Analytics</h2>
+            <p class="card-subtitle">Side-by-side comparison of Submitted Chapter Reported Results vs Current Implementation Live Results</p>
+          </div>
+          <button class="btn btn-secondary" onclick="loadDashboardData()">🔄 Refresh Dashboard</button>
+        </div>
+
+        <div class="banner-warning">
+          <strong>Methodological Clarification (Paper Section 4.4):</strong> Reported descriptive metrics reflect historical aggregate counts. Computational selector metrics do not prove reduced human cognitive load or increased loan comprehension in the absence of controlled participant trials.
+        </div>
+
+        <!-- Two Column Comparison -->
+        <div class="grid-2">
+          <!-- Panel A: Submitted Chapter Results -->
+          <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
+              <h3 style="font-size: 1rem; font-weight: 700; color: #1e293b;">Submitted Chapter — Reported Results</h3>
+              <span class="badge badge-neutral">Historical Benchmark</span>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 1rem;">
+              <div class="metric-box">
+                <div class="metric-val">270</div>
+                <div class="metric-lbl">Predictions Evaluated</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val">3,674</div>
+                <div class="metric-lbl">Candidate Records</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val">120</div>
+                <div class="metric-lbl">Feedback Ratings</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val">145</div>
+                <div class="metric-lbl">Selector Requests</div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <tbody>
+                  <tr>
+                    <td><strong>ADAPTIVE Requests</strong></td>
+                    <td>133 (91.7%)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>STATIC Requests</strong></td>
+                    <td>6 (4.1%)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FULL Requests</strong></td>
+                    <td>6 (4.1%)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ADAPTIVE Mean Selected Score</strong></td>
+                    <td><strong style="color: var(--primary);">0.796</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>STATIC Mean Selected Score</strong></td>
+                    <td><strong style="color: var(--secondary);">0.505</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>FULL Mean Selected Score</strong></td>
+                    <td>Not Applicable (Multi-Candidate)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Panel B: Current Implementation Live Results -->
+          <div style="background: #fbfdff; border: 2px solid var(--primary); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #bfdbfe; padding-bottom: 0.5rem;">
+              <h3 style="font-size: 1rem; font-weight: 700; color: var(--primary);">Current Implementation — Live Results</h3>
+              <span class="badge badge-primary">Active SQLite Log</span>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 1rem;">
+              <div class="metric-box">
+                <div class="metric-val" id="dashLivePreds">0</div>
+                <div class="metric-lbl">Live Predictions</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="dashLiveCands">0</div>
+                <div class="metric-lbl">Candidate Evaluations</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="dashLiveFeedback">0</div>
+                <div class="metric-lbl">Feedback Logged</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="dashLiveRequests">0</div>
+                <div class="metric-lbl">Selector Requests</div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <tbody>
+                  <tr>
+                    <td><strong>ADAPTIVE Requests</strong></td>
+                    <td id="dashLiveAdaptive">0</td>
+                  </tr>
+                  <tr>
+                    <td><strong>STATIC Requests</strong></td>
+                    <td id="dashLiveStatic">0</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FULL Requests</strong></td>
+                    <td id="dashLiveFull">0</td>
+                  </tr>
+                  <tr>
+                    <td><strong>ADAPTIVE Mean Selected Score</strong></td>
+                    <td id="dashLiveAdaptiveScore" style="color: var(--primary); font-weight: 700;">N/A</td>
+                  </tr>
+                  <tr>
+                    <td><strong>STATIC Mean Selected Score</strong></td>
+                    <td id="dashLiveStaticScore" style="color: var(--secondary); font-weight: 700;">N/A</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FULL Mean Selected Score</strong></td>
+                    <td>Not Applicable (Multi-Candidate)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
